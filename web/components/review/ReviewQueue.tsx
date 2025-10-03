@@ -230,6 +230,12 @@ export function ReviewQueue() {
       );
     }
 
+    // state.status が success のときのみ data は存在する、という前提を
+    // TypeScript に明示するためのガード。実行時の null 参照も防止する。
+    if (state.status !== "success" || !state.data) {
+      return null;
+    }
+
     const { items } = state.data;
 
     if (items.length === 0) {

@@ -36,8 +36,12 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error("Failed to build review queue", error);
+    const detail =
+      process.env.NODE_ENV !== "production" && error instanceof Error
+        ? { message: error.message, stack: error.stack }
+        : undefined;
     return NextResponse.json(
-      { error: "Failed to build review queue" },
+      { error: "Failed to build review queue", detail },
       { status: 500 },
     );
   }

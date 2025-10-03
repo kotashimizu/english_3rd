@@ -33,13 +33,14 @@ const ATTEMPT_HEADERS = [
   "note",
 ];
 
-const asString = (value: string | undefined) => (value ?? "").trim();
-const parseNumber = (value: string | undefined, fallback = 0) => {
+// Google Sheets API からは null が来る可能性があるため、null/undefined の両方を許容
+const asString = (value: string | null | undefined): string => (value ?? "").trim();
+const parseNumber = (value: string | null | undefined, fallback = 0): number => {
   const parsed = Number.parseInt(value ?? "", 10);
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
-const parseTags = (value: string | undefined) =>
+const parseTags = (value: string | null | undefined): string[] =>
   asString(value)
     .split(",")
     .map((tag) => tag.trim())

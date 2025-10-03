@@ -22,8 +22,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ items, count: items.length });
   } catch (error) {
     console.error("Failed to load sentences", error);
+    const detail =
+      process.env.NODE_ENV !== "production" && error instanceof Error
+        ? { message: error.message, stack: error.stack }
+        : undefined;
     return NextResponse.json(
-      { error: "Failed to load sentences" },
+      { error: "Failed to load sentences", detail },
       { status: 500 },
     );
   }
